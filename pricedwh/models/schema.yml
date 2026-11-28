@@ -1,0 +1,19 @@
+version: 2
+models:
+  - name: dim_product
+    columns:
+      - name: asin
+        tests: [not_null, unique]
+  - name: dim_seller
+    columns:
+      - name: seller_name
+        tests: [not_null, unique]
+  - name: fact_price
+    columns:
+      - name: price
+        tests: [not_null]
+      - name: product_key
+        tests:
+          - relationships:
+              to: ref('dim_product')
+              field: product_key
