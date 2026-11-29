@@ -1,0 +1,24 @@
+FROM apache/airflow:2.10.5-python3.11
+
+USER root
+
+# Ensure unixodbc-dev + Microsoft ODBC Driver 18 for SQL Server are installed (Debian Bookworm)
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    curl gnupg2 apt-transport-https unixodbc unixodbc-dev g++ \
+    && if ! odbcinst -q -d | grep -q "ODBC Driver 18 for SQL Server"; then \
+         curl -fsSL https://packages.microsoft.com/keys/microsoft.asc | gpg --dearmor -o /usr/share/keyrings/microsoft-prod.gpg \
+         && curl -fsSL https://packages.microsoft.com/config/debian/12/prod.list > /etc/apt/sources.list.d/mssql-release.list \
+         && apt-get update \
+         && ACCEPT_EULA=Y apt-get install -y --no-install-recommends msodbcsql18; \
+       fi \
+    && apt-get clean \
+    && rm -rf /var/lib/apt/lists/*
+
+# Create an isolated virtualenv for ingest.py + dbt-sqlserver (prevents SQLAlchemy 1.4 vs 2.0 conflicts with Airflow)
+RUN python -m venv /opt/dbt_venv \
+    && /opt/dbt_venv/bin/pip install --no-cache-dir --upgrade pip \
+    && /opt/dbt_venv/bin/pip install --no-cache-dir \
+       "dbt-sqlserver[pyodbc]" pandas sqlalchemy pyodbc python-dotenv \
+    && chown -R airflow:root /opt/dbt_venv
+
+USER airflow
