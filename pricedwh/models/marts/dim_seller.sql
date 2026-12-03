@@ -1,6 +1,6 @@
 {{ config(materialized='table') }}
 
-select row_number() over (order by seller_name) as seller_key, seller_name
+select cast(hashbytes('MD5', seller_name) as bigint) as seller_key, seller_name
 from (
     select distinct seller_name
     from {{ ref('stg_prices') }}

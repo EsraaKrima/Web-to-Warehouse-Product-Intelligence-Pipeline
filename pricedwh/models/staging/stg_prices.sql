@@ -2,6 +2,7 @@
 
 select
     source_file,
+    case when lower(cast(is_synthetic as varchar(10))) in ('true','1') then 1 else 0 end as is_synthetic,
     cast(url as nvarchar(1000)) as url,
     case when charindex('/dp/', url) > 0
          then substring(url, charindex('/dp/', url) + 4, 10) end as asin,
