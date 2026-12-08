@@ -5,3 +5,9 @@ __pycache__/
 data/
 logs/
 airflow/logs/
+
+# Local Kafka streaming dataset
+/kafka/data/stream_weeks/
+
+# Local VS Code settings
+kafka/.vscode/
