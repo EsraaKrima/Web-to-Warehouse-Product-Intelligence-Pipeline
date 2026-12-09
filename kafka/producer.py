@@ -1,5 +1,5 @@
-
 import json
+import os
 import time
 from datetime import datetime, timezone
 from pathlib import Path
@@ -9,23 +9,23 @@ from confluent_kafka import Producer
 
 
 # Configuration
-DATA_DIR = Path(__file__).parent / "data" / "stream_weeks"
-TOPIC = "price_updates"
-RATE = 300
-
-EXPECTED_FILES = 12
+DATA_DIR = Path(os.getenv("STREAM_DATA_DIR", Path(__file__).parent / "data" / "stream_weeks"))
+BOOTSTRAP_SERVERS = os.getenv("KAFKA_BOOTSTRAP_SERVERS", "localhost:9092")
+TOPIC = os.getenv("KAFKA_TOPIC", "price_updates")
+RATE = int(os.getenv("PRODUCE_RATE", "300"))
+EXPECTED_FILES = int(os.getenv("EXPECTED_STREAM_FILES", "12"))
 
 producer = Producer({
-    "bootstrap.servers": "localhost:9092",
+    "bootstrap.servers": BOOTSTRAP_SERVERS,
     "acks": "all",
-    "enable.idempotence": True
+    "enable.idempotence": True,
 })
 
 files = sorted(DATA_DIR.glob("*.csv"))
 
 if len(files) != EXPECTED_FILES:
     raise ValueError(
-        f"Expected {EXPECTED_FILES} CSV files, found {len(files)}"
+        f"Expected {EXPECTED_FILES} CSV files in {DATA_DIR}, found {len(files)}"
     )
 
 
@@ -33,7 +33,7 @@ results = {
     "processed": 0,
     "delivered": 0,
     "failed": 0,
-    "skipped": 0
+    "skipped": 0,
 }
 
 
@@ -53,7 +53,6 @@ def build_price_key(record, source_file):
     SQL uses dateDownloaded converted to datetimeoffset,
     then casts it to date.
     """
-
     asin = record.get("asin")
     date_downloaded = record.get("dateDownloaded")
 
@@ -61,14 +60,10 @@ def build_price_key(record, source_file):
         return None
 
     try:
-        # Preserve the date in the timestamp's own offset.
         observation_date = pd.Timestamp(date_downloaded)
-
         if pd.isna(observation_date):
             return None
-
         date_part = observation_date.strftime("%Y%m%d")
-
     except (ValueError, TypeError, OverflowError):
         return None
 
@@ -91,12 +86,15 @@ try:
 
         df = pd.read_csv(file)
 
-        # All streaming records are synthetic.
-        df["is_synthetic"] = (
-            df["is_synthetic"]
-            .fillna(False)
-            .astype(int)
-        )
+        # Normalize is_synthetic flag (default to 1 if missing in a stream file)
+        if "is_synthetic" not in df.columns:
+            df["is_synthetic"] = 1
+        else:
+            df["is_synthetic"] = (
+                df["is_synthetic"]
+                .fillna(False)
+                .astype(int)
+            )
 
         df["source_file"] = file.name
 
@@ -122,28 +120,23 @@ try:
                 continue
 
             record["price_key"] = price_key
-
-            record["produced_at"] = datetime.now(
-                timezone.utc
-            ).isoformat()
+            record["produced_at"] = datetime.now(timezone.utc).isoformat()
 
             message_value = json.dumps(
                 record,
                 ensure_ascii=False,
-                default=str
+                default=str,
             )
 
-            # Retry if the local producer queue is full.
             while True:
                 try:
                     producer.produce(
                         topic=TOPIC,
                         key=str(record["asin"]),
                         value=message_value,
-                        callback=delivery_report
+                        callback=delivery_report,
                     )
                     break
-
                 except BufferError:
                     producer.poll(0.1)
 
