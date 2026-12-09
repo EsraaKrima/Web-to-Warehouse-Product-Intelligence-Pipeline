@@ -1,0 +1,142 @@
+<mxfile host="app.diagrams.net" agent="ChatGPT">
+  <diagram id="kafka-architecture" name="Kafka Streaming Architecture">
+    <mxGraphModel dx="1492" dy="2057" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1000" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="local_bg" parent="1" style="swimlane;html=1;rounded=1;startSize=42;fontStyle=1;fontSize=20;whiteSpace=wrap;collapsible=0;horizontal=1;shadow=0;fillColor=#EAF2FF;swimlaneFillColor=#F7FAFF;strokeColor=#4A86C5;fontColor=#1F4E79;" value="&lt;font style=&quot;font-size: 24px;&quot;&gt;Local&lt;/font&gt;" vertex="1">
+          <mxGeometry height="960" width="720" x="30" y="-30" as="geometry" />
+        </mxCell>
+        <mxCell id="consumer" parent="local_bg" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;strokeWidth=2;align=center;verticalAlign=middle;fontSize=15;fontStyle=1;spacing=8;fillColor=#DCEBFF;strokeColor=#4A86C5;fontColor=#1F4E79;" value="Python Consumer" vertex="1">
+          <mxGeometry height="48" width="180" x="295" y="350" as="geometry" />
+        </mxCell>
+        <mxCell id="sql" parent="local_bg" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;strokeWidth=2;align=center;verticalAlign=middle;fontSize=15;fontStyle=1;spacing=8;fillColor=#E8E2F7;strokeColor=#9673B9;fontColor=#563D78;" value="&lt;font style=&quot;font-size: 14px;&quot;&gt;SQL Server&lt;br&gt;&lt;font style=&quot;&quot;&gt;PriceDWH.dbo.stg_products&lt;/font&gt;&lt;/font&gt;" vertex="1">
+          <mxGeometry height="85" width="180" x="295" y="430" as="geometry" />
+        </mxCell>
+        <mxCell id="le4" edge="1" parent="local_bg" source="consumer" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#526579;fontSize=12;" target="sql" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="I8Z0x8SOzhEgvOWZAVEw-5" edge="1" parent="local_bg" source="dbt" style="edgeStyle=none;curved=1;rounded=0;curveGeometry=1;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endSize=8;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="385.48275862068976" y="670.0000000000002" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="I8Z0x8SOzhEgvOWZAVEw-10" edge="1" parent="local_bg" source="dbt" style="edgeStyle=none;curved=1;rounded=0;curveGeometry=1;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endSize=8;" target="I8Z0x8SOzhEgvOWZAVEw-3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="dbt" parent="local_bg" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;strokeWidth=2;align=center;verticalAlign=middle;fontSize=15;fontStyle=1;spacing=8;fillColor=#FCE8D5;strokeColor=#D79B45;fontColor=#805000;" value="&lt;font style=&quot;font-size: 13px;&quot;&gt;dbt Transformations&lt;br&gt;&lt;font style=&quot;&quot;&gt;Warehouse models&lt;/font&gt;&lt;/font&gt;" vertex="1">
+          <mxGeometry height="85" width="180" x="295" y="580" as="geometry" />
+        </mxCell>
+        <mxCell id="le5" edge="1" parent="local_bg" source="sql" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#526579;fontSize=12;" target="dbt" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="I8Z0x8SOzhEgvOWZAVEw-3" parent="local_bg" style="rounded=1;whiteSpace=wrap;html=1;roundedPerimeter=1;fillColor=#fad7ac;strokeColor=#b46504;fontColor=light-dark(#000000,#D19E63);" value="&lt;font style=&quot;font-size: 18px;&quot;&gt;airflow&lt;/font&gt;&lt;div&gt;&lt;font style=&quot;font-size: 18px;&quot;&gt;orchestration&lt;/font&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="105" width="180" x="295" y="730" as="geometry" />
+        </mxCell>
+        <mxCell id="I8Z0x8SOzhEgvOWZAVEw-4" edge="1" parent="local_bg" source="dbt" style="edgeStyle=orthogonalEdgeStyle;curved=1;rounded=0;curveGeometry=1;orthogonalLoop=1;jettySize=auto;html=1;innerLoopWaypoints=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endSize=8;" target="dbt">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="csv" parent="local_bg" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;strokeWidth=2;align=center;verticalAlign=middle;fontSize=15;fontStyle=1;spacing=8;fillColor=#FFFFFF;strokeColor=#6C8EBF;fontColor=#23415F;" value="&lt;font style=&quot;font-size: 16px;&quot;&gt;Weekly CSV Files&lt;br&gt;&lt;font style=&quot;&quot;&gt;Weeks 41–52&lt;/font&gt;&lt;/font&gt;" vertex="1">
+          <mxGeometry height="80" width="180" x="50" y="130" as="geometry" />
+        </mxCell>
+        <mxCell id="producer_local" parent="local_bg" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;strokeWidth=2;align=center;verticalAlign=middle;fontSize=15;fontStyle=1;spacing=8;fillColor=#DCEBFF;strokeColor=#4A86C5;fontColor=#1F4E79;" value="&lt;font&gt;Python Producer&lt;br&gt;&lt;font style=&quot;&quot;&gt;Local mode&lt;/font&gt;&lt;/font&gt;" vertex="1">
+          <mxGeometry height="105" width="180" x="295" y="130" as="geometry" />
+        </mxCell>
+        <mxCell id="le1" edge="1" parent="local_bg" source="csv" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#526579;fontSize=12;" target="producer_local" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="cloud_bg" parent="1" style="swimlane;html=1;rounded=1;startSize=42;fontStyle=1;fontSize=20;whiteSpace=wrap;collapsible=0;horizontal=1;shadow=0;fillColor=#E8F7F1;swimlaneFillColor=#F7FCFA;strokeColor=#299D76;fontColor=#176B50;" value="CLOUD STREAMING + MICROSOFT FABRIC" vertex="1">
+          <mxGeometry height="960" width="780" x="800" y="-30" as="geometry" />
+        </mxCell>
+        <mxCell id="bronze" parent="cloud_bg" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;strokeWidth=2;align=center;verticalAlign=middle;fontSize=15;fontStyle=1;spacing=8;fillColor=#FFF1D6;strokeColor=#D79B45;fontColor=#805000;" value="&lt;font style=&quot;font-size: 14px;&quot;&gt;Bronze&lt;br&gt;&lt;font style=&quot;&quot;&gt;staging_bronze&lt;/font&gt;&lt;/font&gt;" vertex="1">
+          <mxGeometry height="105" width="190" x="30" y="830" as="geometry" />
+        </mxCell>
+        <mxCell id="silver" parent="cloud_bg" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;strokeWidth=2;align=center;verticalAlign=middle;fontSize=15;fontStyle=1;spacing=8;fillColor=#E3F1FF;strokeColor=#4A86C5;fontColor=#1F4E79;" value="&lt;font&gt;Silver&lt;br&gt;&lt;font style=&quot;&quot;&gt;date · seller · product · price&lt;/font&gt;&lt;/font&gt;" vertex="1">
+          <mxGeometry height="75" width="190" x="280" y="840" as="geometry" />
+        </mxCell>
+        <mxCell id="ce6" edge="1" parent="cloud_bg" source="bronze" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#526579;fontSize=12;" target="silver" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="gold" parent="cloud_bg" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;strokeWidth=2;align=center;verticalAlign=middle;fontSize=15;fontStyle=1;spacing=8;fillColor=#FCE8D5;strokeColor=#D79B45;fontColor=#805000;" value="&lt;font style=&quot;font-size: 16px;&quot;&gt;Gold&lt;br&gt;&lt;font style=&quot;&quot;&gt;Dimensions + Fact&lt;/font&gt;&lt;/font&gt;" vertex="1">
+          <mxGeometry height="75" width="190" x="540" y="845" as="geometry" />
+        </mxCell>
+        <mxCell id="ce7" edge="1" parent="cloud_bg" source="silver" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#526579;fontSize=12;" target="gold" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="fabric_label" parent="cloud_bg" style="rounded=1;html=1;whiteSpace=wrap;fillColor=#E9E2F8;strokeColor=#9673B9;fontStyle=1;fontSize=16;fontColor=#563D78;" value="&lt;font style=&quot;font-size: 21px;&quot;&gt;FABRIC DATA PROCESSING&lt;/font&gt;" vertex="1">
+          <mxGeometry height="60" width="700" x="40" y="710" as="geometry" />
+        </mxCell>
+        <mxCell id="or3" edge="1" parent="cloud_bg" source="fabric_label" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;dashed=1;dashPattern=6 4;endArrow=open;endFill=0;strokeWidth=1.5;strokeColor=#9673B9;fontSize=11;" target="gold" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="lakehouse" parent="cloud_bg" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;strokeWidth=2;align=center;verticalAlign=middle;fontSize=15;fontStyle=1;spacing=8;fillColor=#E8E2F7;strokeColor=#9673B9;fontColor=#563D78;" value="&lt;font&gt;Microsoft Fabric Lakehouse&lt;br&gt;&lt;font style=&quot;&quot;&gt;Streaming destination&lt;/font&gt;&lt;/font&gt;" vertex="1">
+          <mxGeometry height="85" width="190" x="280" y="500" as="geometry" />
+        </mxCell>
+        <mxCell id="ce5" edge="1" parent="cloud_bg" source="lakehouse" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#526579;fontSize=12;" target="bronze" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="producer_cloud" parent="cloud_bg" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;strokeWidth=2;align=center;verticalAlign=middle;fontSize=15;fontStyle=1;spacing=8;fillColor=#D7F3E8;strokeColor=#299D76;fontColor=#176B50;" value="&lt;font&gt;Python Producer&lt;br&gt;&lt;font style=&quot;&quot;&gt;KAFKA_MODE=cloud&lt;/font&gt;&lt;/font&gt;" vertex="1">
+          <mxGeometry height="80" width="190" x="280" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="csv_cloud" parent="cloud_bg" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;strokeWidth=2;align=center;verticalAlign=middle;fontSize=15;fontStyle=1;spacing=8;fillColor=#FFFFFF;strokeColor=#6C8EBF;fontColor=#23415F;" value="&lt;font&gt;Weekly CSV Files&lt;br&gt;&lt;font style=&quot;&quot;&gt;Same Python producer&lt;/font&gt;&lt;/font&gt;" vertex="1">
+          <mxGeometry height="80" width="180" x="30" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="ce1" edge="1" parent="cloud_bg" source="csv_cloud" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#526579;fontSize=12;" target="producer_cloud" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="confluent" parent="cloud_bg" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;strokeWidth=2;align=center;verticalAlign=middle;fontSize=15;fontStyle=1;spacing=8;fillColor=#D7F3E8;strokeColor=#299D76;fontColor=#176B50;" value="&lt;font&gt;Confluent Cloud&lt;br&gt;&lt;font style=&quot;&quot;&gt;Kafka topic: price_updates&lt;/font&gt;&lt;/font&gt;" vertex="1">
+          <mxGeometry height="85" width="190" x="280" y="250" as="geometry" />
+        </mxCell>
+        <mxCell id="ce2" edge="1" parent="cloud_bg" source="producer_cloud" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#526579;fontSize=12;" target="confluent" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="eventstream" parent="cloud_bg" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;strokeWidth=2;align=center;verticalAlign=middle;fontSize=15;fontStyle=1;spacing=8;fillColor=#D7F3E8;strokeColor=#299D76;fontColor=#176B50;" value="&lt;font style=&quot;font-size: 18px;&quot;&gt;Microsoft Fabric&lt;br&gt;Eventstream&lt;/font&gt;" vertex="1">
+          <mxGeometry height="80" width="190" x="280" y="380" as="geometry" />
+        </mxCell>
+        <mxCell id="ce3" edge="1" parent="cloud_bg" source="confluent" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#526579;fontSize=12;" target="eventstream" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ce4" edge="1" parent="cloud_bg" source="eventstream" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#526579;fontSize=12;" target="lakehouse" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="pipeline" parent="cloud_bg" style="rounded=1;whiteSpace=wrap;html=1;strokeWidth=2;align=center;verticalAlign=middle;fontSize=13;fontStyle=1;fillColor=#F3EAFB;strokeColor=#9673B9;fontColor=#563D78;" value="&lt;font style=&quot;font-size: 16px;&quot;&gt;Fabric Data Pipeline&lt;br&gt;&lt;font style=&quot;&quot;&gt;Orchestrates Dataflow Gen2 activities&lt;/font&gt;&lt;/font&gt;" vertex="1">
+          <mxGeometry height="60" width="610" x="70" y="610" as="geometry" />
+        </mxCell>
+        <mxCell id="or1" edge="1" parent="cloud_bg" source="pipeline" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;dashed=1;dashPattern=6 4;endArrow=open;endFill=0;strokeWidth=1.5;strokeColor=#9673B9;fontSize=11;" target="bronze" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="or2" edge="1" parent="cloud_bg" source="pipeline" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;dashed=1;dashPattern=6 4;endArrow=open;endFill=0;strokeWidth=1.5;strokeColor=#9673B9;fontSize=11;" target="silver" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="370" y="760" />
+              <mxPoint x="370" y="760" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="I8Z0x8SOzhEgvOWZAVEw-7" edge="1" parent="cloud_bg" source="pipeline" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;dashed=1;dashPattern=6 4;endArrow=open;endFill=0;strokeWidth=1.5;strokeColor=#9673B9;fontSize=11;" target="fabric_label" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="380" y="737" as="sourcePoint" />
+            <mxPoint x="635" y="845" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="kafka_local" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=12;strokeWidth=2;align=center;verticalAlign=middle;fontSize=15;fontStyle=1;spacing=8;fillColor=#DCEBFF;strokeColor=#4A86C5;fontColor=#1F4E79;" value="&lt;font&gt;Apache Kafka&lt;br&gt;&lt;font style=&quot;&quot;&gt;Topic: price_updates&lt;/font&gt;&lt;/font&gt;" vertex="1">
+          <mxGeometry height="105" width="180" x="325" y="265" as="geometry" />
+        </mxCell>
+        <mxCell id="le2" edge="1" parent="1" source="producer_local" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#526579;fontSize=12;" target="kafka_local" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="le3" edge="1" parent="1" source="kafka_local" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#526579;fontSize=12;" target="consumer" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="415" y="344" />
+              <mxPoint x="415" y="344" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="note" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFBE6;strokeColor=#D6B656;fontColor=#6B5B20;fontSize=13;align=center;verticalAlign=middle;" value="&lt;font style=&quot;font-size: 21px;&quot;&gt;The local and cloud environments are separate streaming paths.&lt;br&gt;Both use the &lt;b style=&quot;&quot;&gt;price_updates&lt;/b&gt; topic name.&lt;/font&gt;" vertex="1">
+          <mxGeometry height="105" width="1480" x="30" y="990" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
