@@ -1,0 +1,19 @@
+model,horizon_days,split,MAE,RMSE,MAPE_%,n
+Naive (current price),7,validation,1.5059,13.9126,3.81,8046
+Moving Average 14,7,validation,1.7047,12.0917,4.3,8046
+Naive (current price),7,test,1.3145,12.1105,3.62,7962
+Moving Average 14,7,test,1.5007,10.7536,4.1,7962
+LightGBM,7,train,1.5154,9.0567,4.63,34625
+LightGBM,7,validation,1.595,9.71,3.82,8046
+LightGBM,7,test,1.6103,9.4375,4.4,7962
+XGBoost,7,validation,1.5636,9.7305,3.64,8046
+XGBoost,7,test,1.5715,9.5125,4.14,7962
+Naive (current price),30,validation,2.0286,11.6604,4.95,7450
+Moving Average 14,30,validation,2.0557,10.1649,5.03,7450
+Naive (current price),30,test,2.2746,14.7833,5.96,7432
+Moving Average 14,30,test,2.204,12.1104,5.78,7432
+LightGBM,30,train,1.8509,8.9594,5.73,25736
+LightGBM,30,validation,1.7494,7.9984,4.46,7450
+LightGBM,30,test,1.9103,9.8417,5.04,7432
+XGBoost,30,validation,1.7769,8.1251,4.52,7450
+XGBoost,30,test,1.9099,9.7812,4.85,7432
