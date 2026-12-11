@@ -172,14 +172,6 @@ Notebooks support batch selection, staging, load control, and validation where r
 
 The project is designed to support repeatable incremental execution. A recurring schedule should only be considered configured when it has been explicitly enabled and verified in Fabric.
 
-## 9. Future Improvements
-
-- Configure and verify scheduled pipeline execution.
-- Complete end-to-end automated batch orchestration.
-- Improve monitoring and failure recovery.
-- Add documented Bronze-to-Silver row reconciliation.
-- Connect the Gold model to Power BI dashboards.
-
 ## 10. Conclusion
 
 This project demonstrates an end-to-end cloud Data Engineering workflow, from raw data ingestion to analytical Data Warehouse modeling.
